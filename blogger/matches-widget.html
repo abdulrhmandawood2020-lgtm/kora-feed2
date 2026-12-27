@@ -1,0 +1,47 @@
+<!-- أداة مباريات بلوجر: تجلب data/matches.json من GitHub وتعرضها بتوقيت مكة.
+     قبل التركيب: مربوط بمستودع abdulrhmandawood2020-lgtm/kora-feed2. -->
+<div id="ghMatches" dir="rtl" style="font-family:inherit;max-width:760px;margin:0 auto">
+  <div style="display:flex;gap:8px;justify-content:center;margin:12px 0">
+    <button data-day="yesterday">أمس</button>
+    <button data-day="today" class="active">اليوم</button>
+    <button data-day="tomorrow">غدًا</button>
+  </div>
+  <div id="ghMatchesList">جارٍ تحميل المباريات…</div>
+  <p style="text-align:center;font-size:12px;color:#64748b">
+    المواعيد والنتائج بتوقيت مكة، وتتحدث تلقائيًا — مصدر البيانات:
+    <a href="https://tifo.elyoxe.com" target="_blank" rel="noopener">تيفو</a>،
+    وزر المشاهدة يفتح منصة القناة الرسمية صاحبة الحقوق.
+  </p>
+</div>
+<script>
+(function () {
+  var DATA_URL = 'https://cdn.jsdelivr.net/gh/abdulrhmandawood2020-lgtm/kora-feed2@main/data/matches.json';
+  var listEl = document.getElementById('ghMatchesList');
+  var data = null;
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function render(day) {
+    if (!data) return;
+    var matches = (data.days && data.days[day]) || [];
+    if (!matches.length) { listEl.innerHTML = '<p style="text-align:center">لا توجد مباريات مجدولة حاليًا</p>'; return; }
+    listEl.innerHTML = matches.map(function (m) {
+      var live = m.status === 'live';
+      var btn = m.status === 'ended' ? '' :
+        '<a href="' + esc(m.watchUrl) + '" target="_blank" rel="noopener" ' +
+        'style="display:inline-block;background:#16a34a;color:#fff;padding:6px 14px;border-radius:8px;text-decoration:none">المشاهدة الآن</a>';
+      return '<div style="border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:8px 0;text-align:center">' +
+        '<div style="font-size:12px;color:#64748b">' + esc(m.league) + ' · ' + esc(m.channel) + '</div>' +
+        '<div style="font-weight:700;margin:6px 0">' + esc(m.home) + ' × ' + esc(m.away) + '</div>' +
+        '<div>' + (live ? '🔴 مباشر ' + esc(m.minute) + ' · ' : '') + esc(m.time) + ' بتوقيت مكة · ' + esc(m.score) + '</div>' +
+        '<div style="margin-top:8px">' + btn + '</div></div>';
+    }).join('');
+  }
+  document.querySelectorAll('#ghMatches button[data-day]').forEach(function (b) {
+    b.addEventListener('click', function () { render(b.getAttribute('data-day')); });
+  });
+  fetch(DATA_URL + '?t=' + Math.floor(Date.now() / 600000))
+    .then(function (r) { return r.json(); })
+    .then(function (json) { data = json; render('today'); })
+    .catch(function () { listEl.innerHTML = '<p style="text-align:center">تعذّر تحميل المباريات الآن، حدّث الصفحة بعد قليل</p>'; });
+})();
+</script>
