@@ -1,6 +1,6 @@
 {
-  "updatedAtUtc": "2026-12-30T23:58:27.639070+00:00",
-  "updatedAtMakkah": "2026-12-31 02:58",
+  "updatedAtUtc": "2026-12-31T06:01:40.169301+00:00",
+  "updatedAtMakkah": "2026-12-31 09:01",
   "timezone": "Asia/Riyadh",
   "source": "تيفو",
   "sourceUrl": "https://tifo.elyoxe.com",
@@ -458,22 +458,6 @@
         "day": "today"
       },
       {
-        "id": 6028676,
-        "league": "دوري نجوم العراق",
-        "home": "نفط ميسان",
-        "away": "كربلاء",
-        "homeLogo": "https://images.fotmob.com/image_resources/logo/teamlogo/191820.png",
-        "awayLogo": "https://images.fotmob.com/image_resources/logo/teamlogo/101645.png",
-        "time": "18:00",
-        "kickoffUtc": "2026-12-31T15:00:00Z",
-        "status": "upcoming",
-        "score": "VS",
-        "minute": "",
-        "channel": "العراقية الرياضية (مفتوحة)",
-        "watchUrl": "https://imn.iq/",
-        "day": "today"
-      },
-      {
         "id": 1000021507,
         "league": "دوري روشن السعودي",
         "home": "الخلود",
@@ -487,6 +471,22 @@
         "minute": "",
         "channel": "ثمانية",
         "watchUrl": "https://thmanyah.com/",
+        "day": "today"
+      },
+      {
+        "id": 6028676,
+        "league": "دوري نجوم العراق",
+        "home": "نفط ميسان",
+        "away": "كربلاء",
+        "homeLogo": "https://images.fotmob.com/image_resources/logo/teamlogo/191820.png",
+        "awayLogo": "https://images.fotmob.com/image_resources/logo/teamlogo/101645.png",
+        "time": "19:00",
+        "kickoffUtc": "2026-12-31T16:00:00Z",
+        "status": "upcoming",
+        "score": "VS",
+        "minute": "",
+        "channel": "العراقية الرياضية (مفتوحة)",
+        "watchUrl": "https://imn.iq/",
         "day": "today"
       },
       {
